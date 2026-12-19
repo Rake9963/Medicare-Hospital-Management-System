@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare | Hospital Management</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f6f9;
+    padding: 30px;
+}
+
+.login-container {
+    width: 950px;
+    min-height: 620px;
+    display: flex;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+}
+
+.welcome-section {
+    width: 50%;
+    padding: 95px 65px;
+    background: linear-gradient(135deg,#1746a2,#0798e9);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-icon {
+    font-size: 55px;
+    margin-bottom: 28px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #e2efff;
+    margin-bottom: 30px;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.features div {
+    font-size: 14px;
+    font-weight: 600;
+    color: #edf6ff;
+}
+
+.form-section {
+    width: 50%;
+    padding: 45px 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    background: #3992d8;
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 auto 10px;
+}
+
+.logo h2 {
+    color: #347fc0;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: #929292;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.form-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 9px;
+    margin-bottom: 22px;
+}
+
+.form-tabs button {
+    width: 50%;
+    padding: 11px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-tabs button.active {
+    background: white;
+    color: #278bd0;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.08);
+}
+
+.form-heading {
+    margin-bottom: 20px;
+}
+
+.form-heading h2 {
+    font-size: 22px;
+    color: #303846;
+    margin-bottom: 7px;
+}
+
+.form-heading p {
+    font-size: 13px;
+    color: #999;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 14px;
+    border: 1px solid #e2e5e9;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #555;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #3992d8;
+    box-shadow: 0 0 0 3px rgba(57,146,216,0.1);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 60px;
+}
+
+.password-box button {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #1686d9;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 20px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #555;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #3992d8;
+}
+
+.options a {
+    text-decoration: none;
+    color: #7b8794;
+    font-size: 12px;
+}
+
+.options a:hover {
+    color: #1686d9;
+}
+
+.login-button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#329ee4,#2866b4);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(40,102,180,0.25);
+}
+
+.login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message {
+    font-size: 12px;
+    margin-top: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+/* Hide Registration Initially */
+
+#registerForm {
+    display: none;
+}
+
+/* Responsive */
+
+@media(max-width:768px) {
+    body {
+        padding: 15px;
+    }
+
+    .login-container {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .welcome-section,
+    .form-section {
+        width: 100%;
+    }
+
+    .welcome-section {
+        padding: 40px 30px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .form-section {
+        padding: 40px 30px;
+    }
+}
+
+@media(max-width:400px) {
+    .options {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT SECTION -->
+
+    <div class="welcome-section">
+
+        <div class="hospital-icon">🏥</div>
+
+        <h1>Welcome to MediCare</h1>
+
+        <p>
+            Smart Hospital Management System.
+            Manage patients, doctors, appointments
+            and billing from one place.
+        </p>
+
+        <div class="features">
+            <div>✓ Patient Management</div>
+            <div>✓ Doctor Management</div>
+            <div>✓ Appointment Booking</div>
+            <div>✓ Billing Management</div>
+            <div>✓ Hospital Analytics</div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+
+    <div class="form-section">
+
+        <div class="logo">
+
+            <div class="logo-icon">✚</div>
+
+            <h2>MediCare</h2>
+
+            <span>HOSPITAL MANAGEMENT SYSTEM</span>
+
+        </div>
+
+        <!-- LOGIN / REGISTER TABS -->
+
+        <div class="form-tabs">
+
+            <button type="button"
+                    id="loginTab"
+                    class="active">
+                Login
+            </button>
+
+            <button type="button"
+                    id="registerTab">
+                Register
+            </button>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <div class="form-heading">
+                <h2>Welcome Back!</h2>
+                <p>Please login to your admin account.</p>
+            </div>
+
+            <div class="input-group">
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="admin@medicare.com"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="loginPassword">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+
+                    <input type="checkbox" id="remember">
+
+                    Remember me
+
+                </label>
+
+                <a href="#" id="forgotPassword">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Login →
+            </button>
+
+        </form>
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="registerForm">
+
+            <div class="form-heading">
+
+                <h2>Create Account</h2>
+
+                <p>Register your MediCare admin account.</p>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="fullName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10 digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="Password">Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="Password"
+                        placeholder="Create password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="registerPassword">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="footer">
+            © 2026 MediCare Hospital. All Rights Reserved.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// GET ELEMENTS
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+
+const message = document.getElementById("message");
+
+
+// SWITCH BETWEEN LOGIN AND REGISTRATION
+
+loginTab.addEventListener("click", function() {
+
+    loginForm.style.display = "block";
+    registerForm.style.display = "none";
+
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+
+    message.textContent = "";
+
+});
+
+registerTab.addEventListener("click", function() {
+
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    message.textContent = "";
+
+});
+
+
+// SHOW / HIDE PASSWORD
+
+document.querySelectorAll(".toggle-password")
+.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const target = document.getElementById(
+            button.dataset.target
+        );
+
+        if(target.type === "password") {
+
+            target.type = "text";
+            button.textContent = "Hide";
+
+        } else {
+
+            target.type = "password";
+            button.textContent = "Show";
+
+        }
+
+    });
+
+});
+
+
+// REMEMBER EMAIL
+
+const savedEmail = localStorage.getItem("medicareEmail");
+
+if(savedEmail) {
+
+    document.getElementById("loginEmail").value = savedEmail;
+
+    document.getElementById("remember").checked = true;
+
+}
+
+
+// LOGIN API
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+
+    const password = document.getElementById("loginPassword").value;
+
+    const remember = document.getElementById("remember").checked;
+
+    const submitBtn = loginForm.querySelector(".login-button");
+
+    submitBtn.disabled = true;
+
+    message.style.color = "#555";
+    message.textContent = "Signing in...";
+
+    try {
+
+        const res = await fetch("/api/auth/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                email,
+                password
+            })
+
+        });
+
+        const data = await res.json();
+
+        if(!res.ok) {
+
+            throw new Error(data.message || "Invalid email or password!");
+
+        }
+
+        if(!data.token) {
+            throw new Error("Authentication token was not received.");
+        }
+
+        localStorage.setItem("medicareToken", data.token);
+
+        if(remember) {
+
+            localStorage.setItem("medicareEmail", email);
+
+        } else {
+
+            localStorage.removeItem("medicareEmail");
+
+        }
+
+        message.style.color = "green";
+        message.textContent = "Login Successful! Redirecting...";
+
+        setTimeout(function() {
+
+            window.location.href = "medicare_Home.html";
+
+        }, 800);
+
+    }
+
+    catch(error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+
+// REGISTRATION API
+
+registerForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+
+    const email = document.getElementById("registerEmail").value.trim();
+
+    const phone = document.getElementById("phone").value.trim();
+
+    const password = document.getElementById("registerPassword").value;
+
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const submitBtn = registerForm.querySelector(".login-button");
+
+    if(password !== confirmPassword) {
+
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+
+        return;
+
+    }
+
+    if(!/^[0-9]{10}$/.test(phone)) {
+
+        message.style.color = "red";
+        message.textContent = "Enter a valid 10 digit phone number!";
+
+        return;
+
+    }
+
+    submitBtn.disabled = true;
+
+    message.style.color = "#555";
+    message.textContent = "Creating your account...";
+
+    try {
+
+        const res = await fetch("/api/auth/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                fullName,
+                email,
+                phone,
+                password
+
+            })
+
+        });
+
+        const data = await res.json();
+
+        if(!res.ok) {
+
+            throw new Error(data.message || "Registration failed!");
+
+        }
+
+        message.style.color = "green";
+
+        message.textContent =
+            data.message || "Registration successful! Please login.";
+
+        registerForm.reset();
+
+        setTimeout(function() {
+
+            loginTab.click();
+
+            document.getElementById("loginEmail").value = email;
+
+        }, 1200);
+
+    }
+
+    catch(error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+    finally {
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+
+// FORGOT PASSWORD
+
+document.getElementById("forgotPassword")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    alert("Please contact your hospital administrator to reset your password.");
+
+});
+
+</script>
+
+</body>
+</html>
