@@ -13,11 +13,10 @@ const patientSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-patientSchema.pre("validate", function (next) {
+patientSchema.pre("validate", function () {
   if (!this.patientId) {
     this.patientId = "P" + crypto.randomBytes(3).toString("hex").toUpperCase();
   }
-  next();
 });
 
 patientSchema.set("toJSON", {

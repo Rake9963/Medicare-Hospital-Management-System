@@ -15,11 +15,10 @@ const billSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-billSchema.pre("validate", function (next) {
+billSchema.pre("validate", function () {
   if (!this.billId) {
     this.billId = "B" + crypto.randomBytes(3).toString("hex").toUpperCase();
   }
-  next();
 });
 
 billSchema.set("toJSON", {
